@@ -13,9 +13,6 @@ function redirect(){
     //decide on function of quit
   }
   //error handling
-  if (form_choice == null){
-    alert("You must select an option.")
-  }
 }
 function back(){
   //function to take user back to index
@@ -60,16 +57,73 @@ function passwordValid(p) {
   }
 }
 
-function passwordStrength(p) {
-  let points = 0
-  let pa = []
+function passwordStrength() {
   let allUpper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-  let allUpArray = []
-  for(i=0;1<p.length;i++){
-    pa.push(p[i])
+  let allLower = "abcdefghijklmnopqrstuvwxyz"
+  let allDigit = "0123456789"
+  let allSpecial = "!$%^&*()-_=+"
+  let password1 = document.getElementById('passwordStrengthCheck').value
+  let points = 0
+  let Up = false
+  let Lo = false
+  let Di = false
+  let Sp = false
+  for(i=0;i<password1.length;i++){
+    for(n=0;n<allUpper.length;n++){
+
+      if(password1[i] == allUpper[n]){        
+        Up = true
+      }}}
+  if(Up==true){points = points+5}
+  
+  for(i=0;i<password1.length;i++){
+    for(n=0;n<allLower.length;n++){
+
+      if(password1[i] == allLower[n]){
+        Lo = true
+      }}}
+  if(Lo==true){points = points+5}
+  
+  for(i=0;i<password1.length;i++){
+    for(n=0;n<allDigit.length;n++){
+
+      if(password1[i] == allDigit[n]){
+        Di = true
+      }}}
+  if(Di==true){points = points+5}
+  
+  for(i=0;i<password1.length;i++){
+    for(n=0;n<allSpecial.length;n++){
+
+      if(password1[i] == allSpecial[n]){
+        Sp = true
+      }}}
+  if(Sp==true){points = points+5}
+  if(Up == true && Lo == true && Di == true && Sp == true){points = points + 10}
+  if(Di==false && Sp== false){points = points-5}
+  if(Up==false && Sp== false && Lo== false){points = points-5}
+  if(Up==false && Di== false && Lo== false){points = points-5}
+
+  let password2 = password1.allLower()
+  let topRow = "qwertyuiop"
+  let middleRow = "asdfghjkl"
+  let bottomRow = "zxcvbnm"
+  for(i=0;i<password1.length;i++){
+
   }
-  for (i=0;i<allUpper.length;i++) {
-        allUpArray.push(all[i])
-      }
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
   
