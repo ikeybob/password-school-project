@@ -104,26 +104,48 @@ function passwordStrength() {
   if(Up==false && Sp== false && Lo== false){points = points-5}
   if(Up==false && Di== false && Lo== false){points = points-5}
 
-  let password2 = password1.allLower()
+  let password2 = password1.toLowerCase()
   let topRow = "qwertyuiop"
   let middleRow = "asdfghjkl"
   let bottomRow = "zxcvbnm"
-  for(i=0;i<password1.length;i++){
-
-  }
   
+  for (let i = 0; i < password2.length; i++) {
 
+    let row = ""
+    for (let n = 0; n < 3; n++) {
+        if ([topRow, middleRow, bottomRow][n].includes(password2[i])) {
+            row = [topRow, middleRow, bottomRow][n]
+        }
+    }
+    if (row !== "") {
+      //i let ai help with this a bit as i was struggling alot. only place in the program i needed it though thankfully
+        let start = row.indexOf(password2[i])
+        let next = row.indexOf(password2[i+1])
+        let direction = 0
+        if (next === start + 1) {
+            direction = 1        }
+        else if (next === start - 1) {
+            direction = -1        }
+        if (direction !== 0) {
+            let count = 1
+            while (
+                i + count < password2.length &&
+                row.indexOf(password2[i+count]) === start + (direction * count)
+            ) {
+                count++}
+            if (count >= 3) {
+                points -= (count - 2) * 5
+                i += count - 1}}}
+  }
+  if(points>20){
+    alert("Password strength = STRONG\n \nPoints:"+points)
+  }
+  if(points>0 && points<=20){
+    alert("Password strength = Medium\n \nPoints:"+points)
+  }
+  if(points<=0){
+    alert("Password strength = weak\n \nPoints: "+points)
+  }
+  }
 
-
-
-
-
-
-
-
-
-
-
-
-}
   
