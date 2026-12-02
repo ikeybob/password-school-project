@@ -43,7 +43,8 @@ function passwordValid(p) {
           }
       }
       if(check == false) {
-        alert("Invalid. You must only use authorized characters")
+        
+        return "beans"
         return
       }
       check = false
@@ -53,7 +54,8 @@ function passwordValid(p) {
   else{
     //this triggers if length is invalid
     check = false
-    alert("Invalid. Your password must be between 8 and 24 characters")
+    return "beans"
+
   }
 }
 
@@ -148,4 +150,11 @@ function passwordStrength() {
   }
   }
 
-  
+function daBUTTON(p){
+  if(passwordValid(p) == "beans"){
+    alert("Invalid. Password must only contain authorized characters and be 8 - 24 characters in length")
+  }
+  else{
+    passwordStrength()
+  }
+}
