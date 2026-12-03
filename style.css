@@ -2,4 +2,9 @@ html {
   background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNaVxQQkMRRdpNzYcejfUTKlR_q9dhORj00hAZYse8_ilosd6dCIvjaCA:https://media.istockphoto.com/id/1492394438/vector/computer-code-abstract-futuristic-background-artificial-intelligence-big-data-encryption.jpg%3Fs%3D612x612%26w%3D0%26k%3D20%26c%3DdRdtmgaiRVzCLOaB471ELjA0hcL2R__YfLJLMliYePY%3D&s=10);
   font-family: arial;
   color: white;
+  
+}
+
+h1{
+  color:chartreuse
 }
